@@ -2,6 +2,9 @@ apiVersion: apps/v1
 kind: Deployment
 metadata:
   name: {{ include "chartmuseum.fullname" . }}
+  {{- if .Values.namespaceOverride }}
+  namespace: {{ include "chartmuseum.namespace" . | quote }}
+  {{- end }}
   {{- with .Values.deployment.annotations }}
   annotations:
     {{- toYaml . | nindent 4 }}

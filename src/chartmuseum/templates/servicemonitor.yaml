@@ -1,9 +1,10 @@
 {{- if and ( .Capabilities.APIVersions.Has "monitoring.coreos.com/v1" ) ( .Values.serviceMonitor.enabled ) }}
+{{- $namespace := include "chartmuseum.namespace" . }}
 apiVersion: monitoring.coreos.com/v1
 kind: ServiceMonitor
 metadata:
   name: {{ include "chartmuseum.fullname" . }}
-  namespace: {{ .Values.serviceMonitor.namespace | default .Release.Namespace }}
+  namespace: {{ .Values.serviceMonitor.namespace | default $namespace }}
   labels:
     {{- include "chartmuseum.labels" . | nindent 4 }}
     {{- with .Values.serviceMonitor.labels }}
@@ -24,7 +25,7 @@ spec:
   jobLabel: {{ include "chartmuseum.fullname" . }}
   namespaceSelector:
     matchNames:
-    - {{ .Release.Namespace }}
+    - {{ $namespace }}
   selector:
     matchLabels:
       {{- include "chartmuseum.selectorLabels" . | nindent 6 }}

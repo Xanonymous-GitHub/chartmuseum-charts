@@ -13,6 +13,9 @@ apiVersion: networking.k8s.io/v1
 kind: Ingress
 metadata:
   name: {{ include "chartmuseum.fullname" . }}
+  {{- if .Values.namespaceOverride }}
+  namespace: {{ include "chartmuseum.namespace" . | quote }}
+  {{- end }}
   {{- with .Values.ingress.annotations }}
   annotations:
     {{- toYaml . | nindent 4 }}

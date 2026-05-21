@@ -1,3 +1,6 @@
+## Override the namespace for namespaced resources.
+namespaceOverride: ""
+
 extraArgs: []
   # - --storage-timestamp-tolerance 1s
 replicaCount: 1

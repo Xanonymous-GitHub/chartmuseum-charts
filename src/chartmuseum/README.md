@@ -84,6 +84,7 @@ their default values. See values.yaml for all available options.
 | `image.pullPolicy`                      | Container pull policy                                                       | `IfNotPresent`                       |
 | `image.repository`                      | Container image to use                                                      | `ghcr.io/helm/chartmuseum`           |
 | `image.tag`                             | Container image tag to deploy                                               | `v0.13.1`                            |
+| `namespaceOverride`                     | Override the namespace for namespaced resources                             | `""`                                 |
 | `persistence.accessMode`                | Access mode to use for PVC                                                  | `ReadWriteOnce`                      |
 | `persistence.enabled`                   | Whether to use a PVC for persistent storage                                 | `false`                              |
 | `persistence.path`                      | PV mount path                                                               | `/storage`                           |
